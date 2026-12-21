@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "Flight Geometry of Post-Quantum TLS 1.3 over TCP: reproducibility package"
+type: software
+license: MIT
+repository-code: "https://github.com/glassgotlazy/pq-tls-flight-geometry"
+authors:
+  - family-names: Tiwari
+    given-names: Anuansh
+    orcid: "https://orcid.org/0009-0007-4226-7925"
+    affiliation: "Amity University Uttar Pradesh, Lucknow"
+  - family-names: Tiwari
+    given-names: Anuanshika
+    orcid: "https://orcid.org/0009-0005-7353-9829"
+    affiliation: "Shri Ramswaroop Memorial University"
+  - family-names: Rizvi
+    given-names: Syed Wajahat Abbas
+    orcid: "https://orcid.org/0009-0006-8064-9388"
+    affiliation: "Amity University Uttar Pradesh, Lucknow"
+  - family-names: Khaira
+    given-names: Gurjashan Singh
+    orcid: "https://orcid.org/0009-0004-6302-9350"
+    affiliation: "Amity University Uttar Pradesh, Lucknow"
+  - family-names: Tiwari
+    given-names: Anil Kumar
+    affiliation: "Amity University Uttar Pradesh, Lucknow"
+keywords:
+  - post-quantum cryptography
+  - TLS 1.3
+  - ML-KEM
+  - TCP loss recovery
+  - network measurement
+preferred-citation:
+  type: conference-paper
+  title: "Flight Geometry of Post-Quantum TLS 1.3 over TCP"
+  authors:
+    - family-names: Tiwari
+      given-names: Anuansh
+    - family-names: Tiwari
+      given-names: Anuanshika
+    - family-names: Rizvi
+      given-names: Syed Wajahat Abbas
+    - family-names: Khaira
+      given-names: Gurjashan Singh
+    - family-names: Tiwari
+      given-names: Anil Kumar
+  collection-title: "2027 IEEE International Conference on Advancements in Computer Engineering and Communication Technologies (ICACECT)"
+  year: 2027
