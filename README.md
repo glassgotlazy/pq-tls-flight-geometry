@@ -1,6 +1,27 @@
 # Flight Geometry of Post-Quantum TLS 1.3 over TCP: reproducibility package
 
-Regenerates every number in the paper. Tested on Linux 6.18 (x86-64), OpenSSL 3.5.4 built from source, Python 3.12.
+Code and raw data for the paper **"Flight Geometry of Post-Quantum TLS 1.3 over TCP"**, accepted at the
+2027 IEEE International Conference on Advancements in Computer Engineering and Communication Technologies
+(ICACECT 2027), paper ID ICACECT2027-1164.
+
+Authors: Anuansh Tiwari, Anuanshika Tiwari, Syed Wajahat Abbas Rizvi, Gurjashan Singh Khaira, Anil Kumar Tiwari.
+
+## Key results
+
+Hybrid X25519MLKEM768 adds 1,184 bytes of ML-KEM key material to the TLS 1.3 ClientHello. This package shows
+when that pushes the ClientHello from one TCP segment to two, and what the split costs under packet loss.
+
+| Finding | Number | Source |
+|---|---|---|
+| One-share hybrid ClientHello at MTU 1500 (SNI 15 B) | 1,445 B on the wire, fits a 1,448 B segment | `data/e1.csv` |
+| OpenSSL 3.5.4 default (hybrid + X25519 shares) | 1,493 B, two segments | `data/e1.csv` |
+| Real Edge 154 / Chromium 141 ClientHello | 1,725 to 1,821 B, two segments | `data/browsers_real.csv` |
+| Added delay, two-segment vs one-segment, 5% client-to-server loss | 1.34x, 1.22x, 1.72x, 1.92x at RTT 20, 50, 100, 200 ms (2,000 handshakes per configuration per cell) | `analysis/big_output.txt` |
+| Lost tail segment vs lost classical ClientHello | about one extra RTT (stall clusters at RTO + RTT) | `analysis/big_output.txt` |
+| Resumption (`psk_dhe_ke`) | key shares resent plus a 271 B pre-shared-key extension | `data/e3.csv` |
+| Causal test: client `rto_min` 200 to 50 ms | two-segment added delay down 61% at RTT 20 ms | `analysis/more_output.txt` |
+
+Tested on Linux 6.18 (x86-64), OpenSSL 3.5.4 built from source, Python 3.12.
 
 ## Requirements
 - Root, network namespaces, /dev/net/tun (tc-netem is NOT required; imp.py replaces it)
@@ -80,6 +101,14 @@ Chromium 141.0.7390.37, Linux 6.18.44, Ubuntu 24.04, headless, 5 connections eac
 - `net_up.sh` needs iproute2 and ethtool; if ethtool is missing, GSO/TSO stay on without an error message.
 - `data/e2big.csv` covers 10% loss only at RTT 20 ms (9 of the 12 planned cells in `e2big.py`).
 - The paper states CUBIC; new network namespaces inherit the host's `net.ipv4.tcp_congestion_control`.
+
+## Citation
+If you use this package, please cite the paper (see also `CITATION.cff`):
+```
+A. Tiwari, A. Tiwari, S. W. A. Rizvi, G. S. Khaira and A. K. Tiwari, "Flight Geometry of Post-Quantum
+TLS 1.3 over TCP," in Proc. 2027 IEEE Int. Conf. on Advancements in Computer Engineering and Communication
+Technologies (ICACECT), 2027.
+```
 
 ## License
 MIT, see `LICENSE`.
